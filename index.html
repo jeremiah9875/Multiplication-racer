@@ -1,137 +1,141 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thanksgiving Turkey Racer</title>
+<title>Christmas Takeover</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#28160f;color:white;font-family:Arial,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer;font-weight:bold}
+body{margin:0;background:#102b27;color:white;font-family:Arial,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer;font-weight:bold;padding:10px 14px;border:2px solid #512d20;border-radius:10px;background:#ffe09a;color:#382016}
 button:disabled{opacity:.5;cursor:not-allowed}
-#app{max-width:1050px;margin:auto;padding:12px}
+#app{max-width:1100px;margin:auto;padding:12px}
 header{text-align:center}
-header h1{font-size:clamp(36px,8vw,65px);color:#ffcf69;text-shadow:0 5px #77371e}
-.panel{background:#fff4d8;color:#382016;border:4px solid #512d20;border-radius:20px;padding:15px;margin:14px 0}
+header h1{font-size:clamp(38px,8vw,68px);color:#ffdf9c;text-shadow:0 5px #9b1725}
+header p{color:#d5f4df}
+.panel{background:#fff5df;color:#382016;border:4px solid #a51f30;border-radius:20px;padding:15px;margin:14px 0}
 .title{text-align:center}
 .row{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}
 .topbar{justify-content:flex-end}
-button.primary,button.green,button.red,button.purple{padding:11px 15px;border:3px solid #512d20;border-radius:11px}
-.primary{background:#ffd45c;color:#382016}
-.green{background:#a9e6a8;color:#382016}
-.red{background:#ffb5a7;color:#382016}
-.purple{background:#e5c5a5;color:#382016}
-.currency{font-size:24px;font-weight:bold;text-align:center;background:#ffe5a6;border:3px solid #512d20;border-radius:15px;padding:12px}
+.primary{background:#ffe09a}.green{background:#a9e6a8}.red{background:#ffb5a7}.purple{background:#dfc3ff}
+.currency{font-size:24px;font-weight:bold;text-align:center;background:#e8ffe9;border:3px solid #137b50;border-radius:15px;padding:12px}
 .modes,.cars,.shopGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mode,.carCard,.shopCard{background:#fffdf7;color:#382016;border:3px solid #a56b3e;border-radius:15px;padding:12px}
 .mode.selected{background:#b8e5a7}
-.mode .emoji,.carEmoji{font-size:32px}
+.mode .emoji,.carEmoji{font-size:36px}
 .mode p,.carCard p,.shopCard p{font-size:13px}
 .start{text-align:center;margin:18px}
 .start button{font-size:23px;padding:16px;width:min(100%,420px)}
-.garage{background:#493020;color:white;border:4px solid #e99b42;border-radius:20px;padding:15px;margin:16px 0}
-.garage h2{color:#ffd078;text-align:center}
-.carCard button,.shopCard button{width:100%;padding:9px;border:2px solid #512d20;border-radius:9px;background:#ffd45c}
+.garage{background:#174b3c;color:white;border:4px solid #e6bd6b;border-radius:20px;padding:15px;margin:16px 0}
+.garage h2{color:#ffe09a;text-align:center}
+.carCard button,.shopCard button{width:100%;margin-top:8px}
 .hidden{display:none!important}
-#game{background:#493020;color:white;border-color:#e99b42}
-#game h2{color:#ffd078}
-#raceViewport{position:relative;width:100%;height:clamp(260px,45vw,420px);overflow:hidden;background:#d78a38;border:4px solid #f4bd64;border-radius:18px;margin:12px 0}
+#game{background:#174b3c;color:white;border-color:#e6bd6b}
+#game h2{color:#ffe09a}
+#raceViewport{position:relative;width:100%;height:clamp(260px,45vw,420px);overflow:hidden;background:#c8eaff;border:4px solid #f4bd64;border-radius:18px;margin:12px 0}
 canvas{width:100%;height:100%;display:block}
 .raceLabels{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none}
-.raceLabels span,.stat{background:#382016e8;color:#ffdf91;border:2px solid #e99b42;border-radius:9px;padding:7px;font-size:12px;font-weight:bold}
+.raceLabels span,.stat{background:#102b27e8;color:#ffdf91;border:2px solid #e99b42;border-radius:9px;padding:7px;font-size:12px;font-weight:bold}
 .questionBox{background:#fff0bc;color:#382016;border:4px solid #e99b42;border-radius:16px;padding:12px;text-align:center}
 #question{font-size:clamp(35px,8vw,52px);font-weight:1000;margin:10px}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:450px;margin:12px auto}
-.choices button{background:white;border:3px solid #512d20;border-radius:12px;padding:12px;font-size:22px}
+.choices button{background:white;font-size:22px}
 #answer{width:150px;padding:10px;border:3px solid #512d20;border-radius:10px;font-size:22px}
 .track{height:15px;background:#f1d8b4;border:2px solid #382016;border-radius:15px;overflow:hidden;margin:12px 0}
 #progress{height:100%;width:0%;background:linear-gradient(90deg,#4eaa54,#ffd45c,#e87924)}
-.abilityPanel{background:#493020;border:3px solid #e99b42;border-radius:15px;padding:12px;text-align:center}
+.abilityPanel{background:#174b3c;border:3px solid #e99b42;border-radius:15px;padding:12px;text-align:center}
 .abilityPanel h3{color:#ffd078}
-.abilityButton{background:#ffd45c;border:2px solid #512d20;border-radius:10px;padding:10px}
 #abilityStatus{min-height:20px;color:#ffdf91}
-.dailySpin{background:linear-gradient(135deg,#ffe5a6,#f6b75a);color:#382016;border:4px solid #512d20;border-radius:18px;padding:15px;text-align:center;margin:16px 0}
+.dailySpin{background:linear-gradient(135deg,#fff0c2,#b9edcf);color:#382016;border:4px solid #137b50;border-radius:18px;padding:15px;text-align:center;margin:16px 0}
+.special{background:linear-gradient(145deg,#123e34,#175e48);color:white;border-color:#ffe09a}
+.special h2,.special h3{color:#ffe09a}
 #ownerPanel{background:linear-gradient(145deg,#21134c,#493020);color:white;border-color:#d0a4ff}
 #ownerPanel h2,#ownerPanel h3{color:#e4c9ff}
 #adminPanel{background:linear-gradient(145deg,#151515,#501515);color:white;border-color:#f05a5a}
 #adminPanel h2,#adminPanel h3{color:#ff9999}
-#ownerWorld{background:linear-gradient(145deg,#160c2d,#30104d);color:white;border-color:#b58cff}
-#adminWorld{background:linear-gradient(145deg,#163d20,#246b32);color:white;border-color:#8be58b}
-#world2{background:linear-gradient(145deg,#101d4b,#283c8c);color:white;border-color:#8ebaff}
-#ownerWorld .questionBox,#adminWorld .questionBox,#world2 .questionBox{background:#eee1ff;border-color:#9c63e8}
-#adminWorld .questionBox{background:#e5ffe5;border-color:#54b85c}
-#world2 .questionBox{background:#e4edff;border-color:#7baaff}
+#ownerWorld{background:linear-gradient(145deg,#160c2d,#30104d);color:white}
+#adminWorld{background:linear-gradient(145deg,#163d20,#246b32);color:white}
+#world2{background:linear-gradient(145deg,#101d4b,#283c8c);color:white}
+#christmasWorld{background:linear-gradient(145deg,#0c3343,#14684c);color:white}
+#santaWorld{background:linear-gradient(145deg,#47151c,#812c35);color:white}
 .worldQuestion{font-size:clamp(32px,8vw,50px);font-weight:bold}
 .worldAnswer{width:min(260px,90%);padding:12px;border:3px solid #9c63e8;border-radius:10px;font-size:22px;text-align:center}
 .ownerModeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
-.ownerMode{padding:15px;border:3px solid #9c63e8;border-radius:14px;background:#f4eaff;color:#32184d}
-.ownerMode.selected{background:#c9a6ff}
 .ownerRow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.ownerRow input{flex:1;min-width:150px;padding:10px;border:2px solid #a56b3e;border-radius:9px}
+.ownerRow input{flex:1;min-width:150px;padding:10px;border-radius:9px}
 .adminCard{background:#292020;border:2px solid #a83232;border-radius:13px;padding:12px;margin:10px 0}
 .note{font-size:12px;line-height:1.4}
-footer{text-align:center;padding:15px}
+footer{text-align:center;padding:15px;color:#d5f4df}
+#birthdayOverlay{position:fixed;inset:0;z-index:1000;background:rgba(5,20,20,.94);display:flex;align-items:center;justify-content:center;padding:20px}
+.birthdayCard{max-width:650px;width:100%;text-align:center;padding:35px 18px;background:linear-gradient(145deg,#a71932,#14633e);border:6px solid #ffe09a;border-radius:28px;box-shadow:0 0 50px #ffe09a}
+.birthdayCard h1{font-size:clamp(35px,9vw,65px);color:#ffe09a;text-shadow:3px 4px #6d1020}
+.birthdayCard p{font-size:23px}
+.birthdayCard .birthdayDecor{font-size:50px}
+.birthdayCard button{font-size:20px;margin-top:15px}
 @media(max-width:650px){
-.modes{grid-template-columns:1fr}
-.cars,.shopGrid{grid-template-columns:repeat(2,1fr)}
-.ownerModeGrid{grid-template-columns:1fr}
+ .modes{grid-template-columns:1fr}
+ .cars,.shopGrid{grid-template-columns:repeat(2,1fr)}
+ .ownerModeGrid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 <div id="app">
 <header>
-<div style="font-size:28px">🦃 🍂 🎃 🌽 🥧</div>
-<h1>THANKSGIVING<br>RACER</h1>
-<p>Race through autumn, solve math problems, and collect Turkey!</p>
+<div style="font-size:34px">🎄 ❄️ 🎅 🎁 ⛄</div>
+<h1>CHRISTMAS<br>TAKEOVER</h1>
+<p>The Christmas character racing game! Race, collect Candy Canes, and defeat Santa!</p>
 </header>
 
 <div class="row topbar" id="topbar">
-<button class="primary" onclick="openMathModes()">🧮 MATH MODES</button>
-<button class="primary" onclick="openAccount()">🔑 ACCOUNT</button>
-<button class="primary" onclick="openAdmin()">🔴 ADMIN</button>
+<button onclick="openMathModes()">🧮 MATH MODES</button>
+<button onclick="openAccount()">🔑 ACCOUNT</button>
+<button class="red" onclick="openAdmin()">🔴 ADMIN</button>
 <button class="purple" onclick="openOwner()">👑 OWNER</button>
 </div>
 
 <main id="home">
 <section class="panel">
-<h2 class="title">🍂 CHOOSE YOUR RACE</h2>
+<h2 class="title">🎄 CHOOSE YOUR RACE</h2>
 <p class="title">Math category: <b id="mathTypeLabel">Multiplication</b></p>
 <div class="modes">
-<button class="mode selected" data-mode="Easy" onclick="chooseMode('Easy')"><div class="emoji">🍁</div><h3>EASY</h3><p>Four choices · 10 correct answers</p></button>
+<button class="mode selected" data-mode="Easy" onclick="chooseMode('Easy')"><div class="emoji">❄️</div><h3>EASY</h3><p>Four choices · 10 correct answers</p></button>
 <button class="mode" data-mode="Hard" onclick="chooseMode('Hard')"><div class="emoji">🔥</div><h3>HARD</h3><p>Type answers · 12 correct answers</p></button>
-<button class="mode" data-mode="Impossible" onclick="chooseMode('Impossible')"><div class="emoji">😈🦃</div><h3>IMPOSSIBLE</h3><p>Evil Turkey · 15 correct answers</p></button>
+<button class="mode" data-mode="Impossible" onclick="chooseMode('Impossible')"><div class="emoji">😈</div><h3>IMPOSSIBLE</h3><p>4-second timer · 15 correct answers</p></button>
 </div>
-<div class="start"><button class="primary" onclick="startRace()">🏁 START RACE!</button></div>
-<div class="currency">🦃 Turkey: <span id="currency">0</span></div>
+<div class="start"><button onclick="startRace()">🏁 START RACE!</button></div>
+<div class="currency">🍬 Candy Canes: <span id="currency">0</span></div>
 <p class="title">Normal race wins required for World 2:</p>
-<p class="title" id="worldUnlockProgress">Easy 0/5 · Hard 0/5 · Impossible 0/5</p>
+<p class="title" id="worldUnlockProgress"></p>
 <button id="world2Button" class="purple" onclick="enterWorld2()" disabled>🔒 WORLD 2 LOCKED</button>
 </section>
 
 <section class="dailySpin">
-<h2>🎡 DAILY TURKEY SPIN</h2>
-<p>One free spin every 24 hours!</p>
-<button class="primary" id="spinButton" onclick="dailySpin()">🎡 SPIN FOR REWARDS</button>
-<p id="spinStatus"></p>
+<h2>🎁 DAILY CHRISTMAS GIFT</h2>
+<p>Claim your free Candy Canes every 24 hours!</p>
+<button id="giftButton" onclick="dailyGift()">🎁 OPEN DAILY GIFT</button>
+<p id="giftStatus"></p>
+</section>
+
+<section class="panel special">
+<h2 class="title">🌨️ CHRISTMAS EVENTS</h2>
+<div class="row">
+<button onclick="enterChristmasWorld()">🎄 CHRISTMAS WORLD</button>
+<button class="red" onclick="enterSantaRace()">🎅 SANTA BOSS RACE</button>
+</div>
+<p class="title">Explore the snowy world and challenge Santa!</p>
 </section>
 
 <section class="panel">
-<h2 class="title">🌌 LEGENDARY TURKEY SHOP</h2>
-<p>Reach 100,000 Turkey to unlock legendary cars.</p>
-<div id="legendaryShop" class="shopGrid hidden">
-<div class="shopCard"><div class="carEmoji">🌟</div><b>Golden Turkey</b><p>250,000 Turkey</p><button onclick="buyCar('Golden Turkey')">BUY / SELECT</button></div>
-<div class="shopCard"><div class="carEmoji">🌌</div><b>Galaxy Racer</b><p>500,000 Turkey</p><button onclick="buyCar('Galaxy Racer')">BUY / SELECT</button></div>
-<div class="shopCard"><div class="carEmoji">🐉</div><b>Dragon Car</b><p>750,000 Turkey</p><button onclick="buyCar('Dragon Car')">BUY / SELECT</button></div>
-<div class="shopCard"><div class="carEmoji">💎</div><b>Diamond Racer</b><p>1,000,000 Turkey</p><button onclick="buyCar('Diamond Racer')">BUY / SELECT</button></div>
-</div>
+<h2 class="title">🎅 CHRISTMAS CHARACTER SHOP</h2>
+<p class="title">Choose a good or bad Christmas character to race as!</p>
+<div class="shopGrid" id="shopGrid"></div>
 </section>
 
 <section class="garage">
-<h2>🍂 THANKSGIVING GARAGE</h2>
-<p>Selected car: <b id="selectedCarName">Classic Car</b></p>
+<h2>🎄 CHRISTMAS CHARACTER GARAGE</h2>
+<p>Selected racer: <b id="selectedCarName">Classic Car</b></p>
 <div class="cars" id="carGrid"></div>
 </section>
 </main>
@@ -150,34 +154,35 @@ footer{text-align:center;padding:15px}
 </section>
 
 <section id="accountPanel" class="panel hidden">
-<button class="purple" onclick="closePanels()">← BACK</button>
+<button onclick="closePanels()">← BACK</button>
 <h2>📤 EXPORT ACCOUNT</h2>
-<button class="primary" onclick="exportAccount()">GENERATE ACCOUNT CODE</button>
+<button onclick="exportAccount()">GENERATE ACCOUNT CODE</button>
 <textarea id="exportCode" style="width:100%;min-height:90px"></textarea>
 <button class="green" onclick="copyExport()">COPY</button>
 <hr>
 <h2>📥 IMPORT ACCOUNT</h2>
 <textarea id="importCode" style="width:100%;min-height:90px"></textarea>
-<button class="primary" onclick="importAccount()">LOAD ACCOUNT</button>
+<button onclick="importAccount()">LOAD ACCOUNT</button>
 </section>
 
 <section id="ownerPanel" class="panel hidden">
-<button class="purple" onclick="closePanels()">← BACK</button>
+<button onclick="closePanels()">← BACK</button>
 <h2 class="title">👑 OWNER PANEL</h2>
 <div id="ownerLoginArea">
-<div class="ownerRow"><input id="ownerCode" type="password" placeholder="Owner code"><button class="primary" onclick="ownerLogin()">UNLOCK</button></div>
+<div class="ownerRow"><input id="ownerCode" type="password" placeholder="Owner code"><button onclick="ownerLogin()">UNLOCK</button></div>
 <p id="ownerStatus"></p>
 </div>
 <div id="ownerControls" class="hidden">
-<h3>👑 OWNER TURKEY COMMANDS</h3>
-<div class="ownerRow"><input id="rewardAmount" placeholder="Example: 1000000 or 1qa"><button class="green" onclick="ownerGive()">GIVE TURKEYS</button></div>
+<h3>👑 OWNER CANDY CANE COMMANDS</h3>
+<div class="ownerRow"><input id="rewardAmount" placeholder="Example: 1000000 or 1qa"><button class="green" onclick="ownerGive()">GIVE CANDY CANES</button></div>
 <div class="ownerRow"><input id="ownerMultiplier" type="number" min="1" max="10000" value="1"><button class="green" onclick="ownerSetMultiplier()">SET MULTIPLIER</button></div>
-<button class="green" onclick="ownerUnlockCars()">UNLOCK ALL REGULAR CARS</button>
+<button class="green" onclick="ownerUnlockCars()">UNLOCK ALL REGULAR CHARACTERS</button>
+<button class="green" onclick="ownerUnlockOwnerCar()">UNLOCK OWNER CAR</button>
 <hr>
 <h3>😇 ANGEL CAR</h3>
-<div class="ownerRow"><input id="angelCode" type="password" placeholder="Angel code"><button class="primary" onclick="unlockAngel()">UNLOCK ANGEL</button></div>
+<div class="ownerRow"><input id="angelCode" type="password" placeholder="Angel code"><button onclick="unlockAngel()">UNLOCK ANGEL</button></div>
 <button class="green" onclick="angelFly()">🪽 ANGEL FLY</button>
-<button class="green" onclick="angelTransform()">🚘 TRANSFORM CAR</button>
+<button class="green" onclick="angelTransform()">🔄 TRANSFORM RACER</button>
 <p>Angel Car wins after one correct equation.</p>
 <hr>
 <h3>🌌 OWNER WORLD</h3>
@@ -187,74 +192,89 @@ footer{text-align:center;padding:15px}
 </section>
 
 <section id="adminPanel" class="panel hidden">
-<button class="red" onclick="closePanels()">← BACK</button>
+<button onclick="closePanels()">← BACK</button>
 <h2 class="title">🔴 ADMIN PANEL</h2>
-<p class="title">Separate from the Owner Panel.</p>
 <div id="adminLoginArea">
-<div class="ownerRow"><input id="adminCode" type="password" placeholder="Admin code"><button class="primary" onclick="adminLogin()">UNLOCK</button></div>
+<div class="ownerRow"><input id="adminCode" type="password" placeholder="Admin code"><button onclick="adminLogin()">UNLOCK</button></div>
 <p id="adminStatus"></p>
 </div>
 <div id="adminControls" class="hidden">
 <div class="adminCard">
-<h3>🦃 GIVE TURKEYS</h3>
-<p>Minimum 1 · Maximum 1 trillion (1t).</p>
-<div class="ownerRow"><input id="adminTurkeyAmount" placeholder="Example: 500 or 1t"><button class="green" onclick="adminGiveTurkey()">GIVE TURKEYS</button></div>
+<h3>🍬 GIVE CANDY CANES</h3>
+<div class="ownerRow"><input id="adminTurkeyAmount" placeholder="Example: 500 or 1t"><button onclick="adminGiveTurkey()">GIVE CANDY CANES</button></div>
 </div>
 <div class="adminCard">
 <h3>⚡ ADMIN MULTIPLIER</h3>
-<div class="ownerRow"><input id="adminMultiplier" type="number" min="1" max="100" value="1"><button class="green" onclick="adminSetMultiplier()">SET MULTIPLIER</button></div>
+<div class="ownerRow"><input id="adminMultiplier" type="number" min="1" max="100" value="1"><button onclick="adminSetMultiplier()">SET MULTIPLIER</button></div>
 </div>
-<div class="adminCard">
-<h3>🚘 ADMIN CAR</h3>
-<button class="primary" onclick="unlockAdminCar()">UNLOCK ADMIN CAR</button>
-</div>
-<div class="adminCard">
-<h3>➕ ADMIN WORLD</h3>
-<button class="green" onclick="enterAdminWorld()">ENTER ADMIN WORLD</button>
-</div>
+<div class="adminCard"><h3>🔴 ADMIN CHARACTER</h3><button onclick="unlockAdminCar()">UNLOCK ADMIN CHARACTER</button></div>
+<div class="adminCard"><h3>➕ ADMIN WORLD</h3><button onclick="enterAdminWorld()">ENTER ADMIN WORLD</button></div>
 <button class="red" onclick="adminLogout()">LOCK ADMIN PANEL</button>
 </div>
 <p class="note">Browser-based unlock only. This is not secure server-side authentication.</p>
 </section>
 
 <section id="ownerWorld" class="panel hidden">
-<button class="purple" onclick="leaveOwnerWorld()">← LEAVE OWNER WORLD</button>
+<button onclick="leaveOwnerWorld()">← LEAVE OWNER WORLD</button>
 <h2 class="title">🌌 OWNER DIMENSION</h2>
 <p class="title">One equation. One chance.</p>
 <div class="ownerModeGrid">
-<button class="ownerMode selected" onclick="chooseOwnerMode('Easy')">🍁 EASY</button>
-<button class="ownerMode" onclick="chooseOwnerMode('Hard')">🔥 HARD</button>
-<button class="ownerMode" onclick="chooseOwnerMode('Impossible')">😈 IMPOSSIBLE</button>
+<button onclick="chooseOwnerMode('Easy')">🍁 EASY</button>
+<button onclick="chooseOwnerMode('Hard')">🔥 HARD</button>
+<button onclick="chooseOwnerMode('Impossible')">😈 IMPOSSIBLE</button>
 </div>
 <div class="questionBox">
 <h2 id="ownerWorldQuestion" class="worldQuestion">Ready?</h2>
 <input id="ownerWorldAnswer" class="worldAnswer" placeholder="Your answer">
-<div class="row"><button class="primary" onclick="submitOwnerWorld()">SUBMIT</button><button class="purple" onclick="resetOwnerWorld()">NEW QUESTION</button></div>
+<div class="row"><button onclick="submitOwnerWorld()">SUBMIT</button><button onclick="resetOwnerWorld()">NEW QUESTION</button></div>
 <p id="ownerWorldStatus"></p>
 </div>
 </section>
 
 <section id="adminWorld" class="panel hidden">
-<button class="red" onclick="leaveAdminWorld()">← LEAVE ADMIN WORLD</button>
+<button onclick="leaveAdminWorld()">← LEAVE ADMIN WORLD</button>
 <h2 class="title">➕ ADMIN WORLD</h2>
-<p class="title">Very Easy Addition Only!</p>
 <div class="questionBox">
 <h2 id="adminWorldQuestion" class="worldQuestion">1 + 2 = ?</h2>
-<input id="adminWorldAnswer" class="worldAnswer" type="number" placeholder="Your answer">
-<div class="row"><button class="green" onclick="submitAdminWorld()">SUBMIT ANSWER</button><button class="primary" onclick="newAdminWorldQuestion()">NEW QUESTION</button></div>
+<input id="adminWorldAnswer" class="worldAnswer" type="number">
+<div class="row"><button onclick="submitAdminWorld()">SUBMIT</button><button onclick="newAdminWorldQuestion()">NEW QUESTION</button></div>
 <p id="adminWorldStatus"></p>
 </div>
 </section>
 
 <section id="world2" class="panel hidden">
-<button class="purple" onclick="leaveWorld2()">← BACK TO NORMAL WORLDS</button>
+<button onclick="leaveWorld2()">← BACK</button>
 <h2 class="title">🌌 WORLD 2: MULTIPLICATION DIMENSION</h2>
-<p class="title">Multiplication from 10 through 20!</p>
 <div class="questionBox">
-<h2 id="world2Question" class="worldQuestion">10 × 15 = ?</h2>
-<input id="world2Answer" class="worldAnswer" type="number" placeholder="Your answer">
-<div class="row"><button class="primary" onclick="submitWorld2()">SUBMIT ANSWER</button><button class="purple" onclick="newWorld2Question()">NEW QUESTION</button></div>
+<h2 id="world2Question" class="worldQuestion"></h2>
+<input id="world2Answer" class="worldAnswer" type="number">
+<div class="row"><button onclick="submitWorld2()">SUBMIT</button><button onclick="newWorld2Question()">NEW QUESTION</button></div>
 <p id="world2Status"></p>
+</div>
+</section>
+
+<section id="christmasWorld" class="panel hidden">
+<button onclick="leaveChristmasWorld()">← BACK TO CHRISTMAS MENU</button>
+<h2 class="title">🎄 CHRISTMAS WORLD</h2>
+<div class="questionBox">
+<h2 id="christmasQuestion" class="worldQuestion"></h2>
+<input id="christmasAnswer" class="worldAnswer" type="number">
+<div class="row"><button onclick="submitChristmasWorld()">SUBMIT ANSWER</button><button onclick="newChristmasQuestion()">NEW QUESTION</button></div>
+<p id="christmasStatus"></p>
+<p>Every correct answer earns 100 Candy Canes!</p>
+</div>
+</section>
+
+<section id="santaWorld" class="panel hidden">
+<button onclick="leaveSantaRace()">← LEAVE SANTA RACE</button>
+<h2 class="title">🎅 SANTA BOSS RACE</h2>
+<div class="questionBox">
+<h2 id="santaQuestion" class="worldQuestion"></h2>
+<p>Santa's health: <b id="santaHealth">100</b>%</p>
+<div class="track"><div id="santaHealthBar" style="height:100%;width:100%;background:#e42e3e"></div></div>
+<input id="santaAnswer" class="worldAnswer" type="number">
+<div class="row"><button class="red" onclick="submitSantaAnswer()">ATTACK SANTA!</button><button onclick="newSantaQuestion()">NEW QUESTION</button></div>
+<p id="santaStatus"></p>
 </div>
 </section>
 
@@ -263,22 +283,22 @@ footer{text-align:center;padding:15px}
 <button class="purple" onclick="quitRace()">← MENU</button>
 <span class="stat" id="modeLabel">EASY</span>
 <span class="stat" id="mathLabel">MULTIPLICATION</span>
-<span class="stat">🦃 <b id="raceCurrency">0</b></span>
+<span class="stat">🍬 <b id="raceCurrency">0</b></span>
 </div>
-<h2 class="title">🍂 AUTUMN HARVEST RACE</h2>
+<h2 class="title">❄️ CHRISTMAS CHARACTER RACE</h2>
 <div class="questionBox">
-<p id="questionPrompt">What is...</p>
+<p id="questionPrompt">Solve the problem:</p>
 <div id="question">7 × 8 = ?</div>
 <div id="choiceArea" class="choices"></div>
 <div id="typedArea" class="hidden">
 <input id="answer" inputmode="decimal" placeholder="Answer">
-<button class="primary" onclick="submitTyped()">ANSWER</button>
+<button onclick="submitTyped()">ANSWER</button>
 </div>
 <p id="feedback"></p>
 </div>
 <div id="raceViewport">
 <canvas id="raceView"></canvas>
-<div class="raceLabels"><span>YOUR CAR</span><span>RIVAL</span></div>
+<div class="raceLabels"><span id="playerRaceLabel">YOUR CHARACTER</span><span>RIVAL</span></div>
 </div>
 <div class="row">
 <span class="stat">Correct: <b id="correctCount">0</b></span>
@@ -289,1464 +309,558 @@ footer{text-align:center;padding:15px}
 </div>
 <div class="track"><div id="progress"></div></div>
 <section class="abilityPanel">
-<h3>🌽 CAR SUPERPOWERS</h3>
+<h3>🎄 RACER SUPERPOWERS</h3>
 <p id="abilityName">Your ability</p>
-<button id="abilityButton" class="abilityButton" onclick="activateAbility()">⚡ USE ABILITY</button>
+<button id="abilityButton" onclick="activateAbility()">⚡ USE ABILITY</button>
 <p id="abilityStatus">Start racing!</p>
 </section>
 </section>
 
-<footer>🦃 Thanksgiving Racer · Autumn roads, harvest fun, and math! 🍂</footer>
+<footer>🎄 Christmas Takeover · Candy Canes · Good vs Bad Christmas racers! 🎅</footer>
+</div>
+
+<div id="birthdayOverlay" class="hidden">
+ <div class="birthdayCard">
+  <div class="birthdayDecor">🎄 🎂 🎅 🎁 🎄</div>
+  <h1>HAPPY BIRTHDAY BOWIE!</h1>
+  <p>🎉 The Christmas Takeover team wishes you an amazing birthday! 🎉</p>
+  <div class="birthdayDecor">❄️ 🥳 🍬 🎈 ❄️</div>
+  <button onclick="closeBirthday()">LET'S PLAY!</button>
+ </div>
 </div>
 
 <script>
 'use strict';
-
 const $=id=>document.getElementById(id);
 const SAVE_KEY='turkeyRacer_v2';
-const OWNER_CODE='Koon';
-const ADMIN_CODE='Leave me alone';
-const ANGEL_CODE='Jeremiah is fun';
-const DAY=86400000;
+const OWNER_CODE='Koon',ADMIN_CODE='Leave me alone',ANGEL_CODE='Jeremiah is fun';
+const DAY=86400000,SECRET_CAR='Secret Christmas Character';
 
-/*
- SECRET CAR
- Unlock: 4 wrong and 2 correct in the SAME Impossible race.
- Power: 1 wrong and 1 correct in the SAME Impossible race.
- Secret Car remains hidden until unlocked.
-*/
-
-const SECRET_CAR='Secret Car';
+const roster={
+ 'Santa Claus':{emoji:'🎅',team:'GOOD',price:1000,color:'#d82035'},
+ 'Christmas Elf':{emoji:'🧝',team:'GOOD',price:1500,color:'#16884a'},
+ 'Mrs. Claus':{emoji:'👵',team:'GOOD',price:2000,color:'#bd263e'},
+ 'Rudolph':{emoji:'🦌',team:'GOOD',price:2500,color:'#9b6035'},
+ 'Reindeer':{emoji:'🦌',team:'GOOD',price:3000,color:'#87502e'},
+ 'Snowman':{emoji:'⛄',team:'GOOD',price:3500,color:'#d9f6ff'},
+ 'Nutcracker':{emoji:'💂',team:'GOOD',price:5000,color:'#c32c34'},
+ 'Gingerbread Man':{emoji:'🍪',team:'GOOD',price:6000,color:'#a45b2d'},
+ 'Christmas Fairy':{emoji:'🧚',team:'GOOD',price:7500,color:'#8d7de8'},
+ 'Candy Cane Warrior':{emoji:'🍬',team:'GOOD',price:10000,color:'#e33b4a'},
+ 'Krampus':{emoji:'👹',team:'BAD',price:12000,color:'#52252a'},
+ 'The Grinch':{emoji:'💚',team:'BAD',price:15000,color:'#45a52f'},
+ 'Evil Elf':{emoji:'🧝‍♂️',team:'BAD',price:18000,color:'#512c7d'},
+ 'Dark Nutcracker':{emoji:'💂',team:'BAD',price:22000,color:'#321e35'},
+ 'Ice Monster':{emoji:'🥶',team:'BAD',price:25000,color:'#64bde8'},
+ 'Winter Witch':{emoji:'🧙‍♀️',team:'BAD',price:30000,color:'#512b80'},
+ 'Nightmare Reindeer':{emoji:'🦌',team:'BAD',price:35000,color:'#251b2e'},
+ 'Yule Monster':{emoji:'👾',team:'BAD',price:40000,color:'#315b39'},
+ 'Frost King':{emoji:'❄️',team:'BAD',price:50000,color:'#3c8cc4'},
+ 'Present Mimic':{emoji:'🎁',team:'BAD',price:55000,color:'#8b2635'},
+ 'Abominable Snowman':{emoji:'☃️',team:'BAD',price:65000,color:'#b6ddeb'},
+ [SECRET_CAR]:{emoji:'🔮',team:'SECRET',price:0,color:'#26103c'},
+ 'Owner Car':{emoji:'🚘',team:'OWNER',price:0,color:'#d4aaff'},
+ 'Angel Car':{emoji:'😇',team:'SPECIAL',price:0,color:'#fff5d9'},
+ 'Admin Character':{emoji:'🔴',team:'ADMIN',price:0,color:'#e52d39'}
+};
 
 const defaults=()=>({
- turkey:0,
- owned:['Classic Car'],
- selected:'Classic Car',
- wins:0,
- winsByMode:{Easy:0,Hard:0,Impossible:0},
- multiplier:1,
- adminMultiplier:1,
- adminUnlocked:false,
- adminCar:false,
- angelUnlocked:false,
- secretCarUnlocked:false,
- shopUnlocked:false,
+ candyCanes:0,turkey:0,owned:['Classic Car'],selected:'Classic Car',
+ wins:0,winsByMode:{Easy:0,Hard:0,Impossible:0},
+ multiplier:1,adminMultiplier:1,adminCar:false,angelUnlocked:false,
+ ownerCarUnlocked:false,christmasSecretUnlocked:false,shopUnlocked:false,
  ownerWorldWins:{Easy:0,Hard:0,Impossible:0}
 });
+let data=defaults();
+try{data=cleanData(JSON.parse(localStorage.getItem(SAVE_KEY)));}catch(e){}
 
 function cleanData(x){
- const d=defaults();
- if(!x||typeof x!=='object')return d;
+ const d=defaults();if(!x||typeof x!=='object')return d;
  Object.assign(d,x);
-
- d.turkey=Math.max(0,Number(d.turkey)||0);
+ d.candyCanes=Math.max(0,Number(d.candyCanes)||Number(d.turkey)||0);
+ d.turkey=0;
  d.multiplier=Math.max(1,Math.min(10000,Number(d.multiplier)||1));
  d.adminMultiplier=Math.max(1,Math.min(100,Number(d.adminMultiplier)||1));
-
- const valid=[
-  'Classic Car','Turkey Car','Pumpkin Pie Car','Leaf Racer',
-  'Corn Cruiser','Golden Turkey','Galaxy Racer','Dragon Car',
-  'Diamond Racer','Angel Car','Admin Car',SECRET_CAR
- ];
-
- d.owned=Array.isArray(d.owned)
-  ?d.owned.filter(n=>valid.includes(n))
-  :[];
-
+ const valid=['Classic Car',...Object.keys(roster),'Turkey Car','Pumpkin Pie Car','Leaf Racer','Corn Cruiser','Golden Turkey','Galaxy Racer','Dragon Car','Diamond Racer'];
+ d.owned=Array.isArray(d.owned)?d.owned.filter(n=>valid.includes(n)):[];
  if(!d.owned.includes('Classic Car'))d.owned.push('Classic Car');
-
- if(d.adminCar&&!d.owned.includes('Admin Car'))
-  d.owned.push('Admin Car');
-
- if(d.angelUnlocked&&!d.owned.includes('Angel Car'))
-  d.owned.push('Angel Car');
-
- if(d.owned.includes(SECRET_CAR))d.secretCarUnlocked=true;
-
- if(d.secretCarUnlocked&&!d.owned.includes(SECRET_CAR))
-  d.owned.push(SECRET_CAR);
-
- if(!d.owned.includes(d.selected))
-  d.selected='Classic Car';
-
- d.winsByMode=d.winsByMode||{};
- d.ownerWorldWins=d.ownerWorldWins||{};
-
+ if(d.adminCar&&!d.owned.includes('Admin Character'))d.owned.push('Admin Character');
+ if(d.angelUnlocked&&!d.owned.includes('Angel Car'))d.owned.push('Angel Car');
+ if(d.ownerCarUnlocked&&!d.owned.includes('Owner Car'))d.owned.push('Owner Car');
+ if(d.christmasSecretUnlocked&&!d.owned.includes(SECRET_CAR))d.owned.push(SECRET_CAR);
+ if(d.owned.includes(SECRET_CAR))d.christmasSecretUnlocked=true;
+ if(!d.owned.includes(d.selected))d.selected='Classic Car';
+ d.winsByMode=d.winsByMode||{};d.ownerWorldWins=d.ownerWorldWins||{};
  for(const k of ['Easy','Hard','Impossible']){
   d.winsByMode[k]=Math.max(0,Math.min(5,Number(d.winsByMode[k])||0));
   d.ownerWorldWins[k]=Math.max(0,Number(d.ownerWorldWins[k])||0);
  }
-
  return d;
 }
-
-let data=defaults();
-
-try{
- data=cleanData(JSON.parse(localStorage.getItem(SAVE_KEY)));
-}catch(e){}
-
-function save(){
- data.shopUnlocked=data.shopUnlocked||data.turkey>=100000;
- try{
-  localStorage.setItem(SAVE_KEY,JSON.stringify(data));
- }catch(e){}
-}
-
-const cars={
- 'Classic Car':{body:'#d7dce4',window:'#a9d7df',wheel:'#211b18'},
- 'Turkey Car':{body:'#9b3525',window:'#ffd6a3',wheel:'#211b18'},
- 'Pumpkin Pie Car':{body:'#df852d',window:'#ffe0a6',wheel:'#211b18'},
- 'Leaf Racer':{body:'#c18a25',window:'#d9f0c5',wheel:'#211b18'},
- 'Corn Cruiser':{body:'#e9bd36',window:'#d8f1f0',wheel:'#211b18'},
- 'Golden Turkey':{body:'#ffd45c',window:'#fff2b5',wheel:'#4b3216'},
- 'Galaxy Racer':{body:'#7551bd',window:'#c8b4ff',wheel:'#19132e'},
- 'Dragon Car':{body:'#25864a',window:'#b9f0c4',wheel:'#152c1c'},
- 'Diamond Racer':{body:'#8be9f5',window:'#e4ffff',wheel:'#243c50'},
- 'Angel Car':{body:'#fff5d9',window:'#d8f7ff',wheel:'#b9a6d6'},
- 'Admin Car':{body:'#e52d39',window:'#ffc4c4',wheel:'#171717'},
- 'Secret Car':{body:'#101010',window:'#ff1744',wheel:'#8c00ff'}
-};
-
-const prices={
- 'Turkey Car':1000,
- 'Pumpkin Pie Car':1000,
- 'Leaf Racer':1000,
- 'Corn Cruiser':1000,
- 'Golden Turkey':250000,
- 'Galaxy Racer':500000,
- 'Dragon Car':750000,
- 'Diamond Racer':1000000
-};
-
-let mode='Easy';
-let mathType='Multiplication';
-let goal=10;
-let correct=0;
-let answerValue=0;
-let streak=0;
-
-let raceActive=false;
-let questionLock=false;
-let finishStarted=false;
-let raceStart=0;
-
-let playerProgress=0;
-let rivalProgress=0;
-let steer=0;
-let playerX=0;
-let roadOffset=0;
-let lastDraw=0;
-
-let questionTimer=null;
-let nextTimer=null;
-let uiTimer=null;
-
-let spinLast=Number(localStorage.getItem('turkeyRacer_dailySpin_v1'))||0;
-
-let ownerUnlocked=false;
-let adminUnlocked=false;
-let angelInstant=false;
-
-let ownerMode='Easy';
-let ownerAnswer=0;
-let adminAnswer=0;
-let world2Answer=0;
-
-let ownerActive=false;
-let adminWorldActive=false;
-let world2Active=false;
-
-let raceCarOverride=null;
-
-/* SECRET COUNTERS RESET EVERY RACE */
-let secretCorrect=0;
-let secretWrong=0;
-
-const canvas=$('raceView');
-const ctx=canvas.getContext('2d');
-
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(data));}catch(e){}}
+let mode='Easy',mathType='Multiplication',goal=10,correct=0,answerValue=0,streak=0;
+let raceActive=false,questionLock=false,finishStarted=false;
+let raceStart=0,playerProgress=0,rivalProgress=0,playerX=0,steer=0,roadOffset=0,lastDraw=0;
+let questionTimer=null,nextTimer=null,uiTimer=null;
+let spinLast=Number(localStorage.getItem('christmasGift_v1'))||0;
+let ownerUnlocked=false,adminUnlocked=false,angelInstant=false;
+let ownerMode='Easy',ownerAnswer=0,adminAnswer=0,world2Answer=0;
+let ownerActive=false,adminWorldActive=false,world2Active=false;
+let christmasActive=false,christmasAnswer=0,santaActive=false,santaAnswer=0,santaHP=100;
+let raceRacerOverride=null,secretCorrect=0,secretWrong=0;
+const canvas=$('raceView'),ctx=canvas.getContext('2d');
 let cw=800,ch=400;
 
+function randomInt(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function parseBig(s){
+ const m=String(s).trim().toLowerCase().replace(/,/g,'').match(/^(\d+(?:\.\d+)?)(k|m|b|t|qa)?$/);
+ if(!m)return NaN;
+ return Number(m[1])*({k:1e3,m:1e6,b:1e9,t:1e12,qa:1e15}[m[2]]||1);
+}
 function render(){
- $('currency').textContent=data.turkey.toLocaleString();
- $('raceCurrency').textContent=data.turkey.toLocaleString();
+ $('currency').textContent=data.candyCanes.toLocaleString();
+ $('raceCurrency').textContent=data.candyCanes.toLocaleString();
  $('selectedCarName').textContent=data.selected;
-
- $('legendaryShop').classList.toggle(
-  'hidden',
-  data.turkey<100000&&!data.shopUnlocked
- );
-
- $('worldUnlockProgress').textContent=
-  `Easy ${data.winsByMode.Easy}/5 · Hard ${data.winsByMode.Hard}/5 · Impossible ${data.winsByMode.Impossible}/5`;
-
- const unlocked=world2Unlocked();
+ $('worldUnlockProgress').textContent=`Easy ${data.winsByMode.Easy}/5 · Hard ${data.winsByMode.Hard}/5 · Impossible ${data.winsByMode.Impossible}/5`;
+ const unlocked=['Easy','Hard','Impossible'].every(k=>data.winsByMode[k]>=5);
  $('world2Button').disabled=!unlocked;
- $('world2Button').textContent=unlocked
-  ?'🌌 ENTER WORLD 2'
-  :'🔒 WORLD 2 LOCKED';
-
- const spinReady=Date.now()-spinLast>=DAY;
- $('spinButton').disabled=!spinReady;
- $('spinButton').textContent=spinReady
-  ?'🎡 SPIN FOR REWARDS'
-  :'⏳ SPIN ALREADY USED';
-
- renderGarage();
+ $('world2Button').textContent=unlocked?'🌌 ENTER WORLD 2':'🔒 WORLD 2 LOCKED';
+ $('giftButton').disabled=Date.now()-spinLast<DAY;
+ $('giftButton').textContent=Date.now()-spinLast>=DAY?'🎁 OPEN DAILY GIFT':'⏳ COME BACK TOMORROW';
+ renderGarage();renderShop();
 }
-
+function renderShop(){
+ const grid=$('shopGrid');grid.replaceChildren();
+ Object.entries(roster).forEach(([name,c])=>{
+  if(name===SECRET_CAR||name==='Owner Car'||name==='Angel Car'||name==='Admin Character')return;
+  const card=document.createElement('div');card.className='shopCard';
+  card.innerHTML=`<div class="carEmoji">${c.emoji}</div><b>${name}</b><p>${c.team==='GOOD'?'😇 GOOD TEAM':'😈 BAD TEAM'} · ${c.price.toLocaleString()} Candy Canes</p>`;
+  const b=document.createElement('button');b.textContent=data.owned.includes(name)?(data.selected===name?'EQUIPPED':'SELECT'):'BUY / SELECT';
+  b.onclick=()=>buyCar(name);card.append(b);grid.append(card);
+ });
+}
 function renderGarage(){
- const grid=$('carGrid');
- grid.replaceChildren();
-
- const all=[
-  'Classic Car','Turkey Car','Pumpkin Pie Car',
-  'Leaf Racer','Corn Cruiser','Golden Turkey',
-  'Galaxy Racer','Dragon Car','Diamond Racer',
-  'Angel Car','Admin Car',SECRET_CAR
- ];
-
- for(const name of all){
-
-  if(
-   ['Golden Turkey','Galaxy Racer','Dragon Car','Diamond Racer'].includes(name)
-   &&data.turkey<100000&&!data.shopUnlocked
-  )continue;
-
-  if(name==='Angel Car'&&!data.angelUnlocked)continue;
-  if(name==='Admin Car'&&!data.adminCar)continue;
-
-  /* COMPLETELY HIDE THE SECRET CAR UNTIL UNLOCKED */
-  if(name===SECRET_CAR&&!data.secretCarUnlocked)continue;
-
-  const card=document.createElement('div');
-  card.className='carCard';
-
-  if(name===SECRET_CAR){
-   card.style.background='#16101f';
-   card.style.color='#ffb9d4';
-   card.style.borderColor='#a200ff';
-  }
-
-  const icon=document.createElement('div');
-  icon.className='carEmoji';
-
-  icon.textContent=
-   name===SECRET_CAR?'🔮':
-   name==='Admin Car'?'🔴':
-   name==='Angel Car'?'😇':
-   name==='Classic Car'?'🚕':'🚘';
-
-  const title=document.createElement('b');
-  title.textContent=name;
-
-  const desc=document.createElement('p');
-
-  desc.textContent=
-   name===SECRET_CAR
-    ?'SECRET POWER: 1 wrong + 1 right = instant Impossible win!'
-    :prices[name]
-     ?prices[name].toLocaleString()+' Turkey'
-     :'Special car';
-
-  const button=document.createElement('button');
-
-  button.textContent=data.owned.includes(name)
-   ?data.selected===name?'EQUIPPED':'SELECT'
-   :'BUY / SELECT';
-
-  button.onclick=()=>buyCar(name);
-
-  card.append(icon,title,desc,button);
-  grid.append(card);
- }
+ const grid=$('carGrid');grid.replaceChildren();
+ const names=['Classic Car',...Object.keys(roster)];
+ names.forEach(name=>{
+  if(name===SECRET_CAR&&!data.christmasSecretUnlocked)return;
+  if(name==='Angel Car'&&!data.angelUnlocked)return;
+  if(name==='Owner Car'&&!data.ownerCarUnlocked)return;
+  if(name==='Admin Character'&&!data.adminCar)return;
+  const c=roster[name]||{emoji:'🚗',team:'SPECIAL'};
+  const card=document.createElement('div');card.className='carCard';
+  if(name===SECRET_CAR){card.style.background='#160c30';card.style.color='#ffe1ff';}
+  const icon=document.createElement('div');icon.className='carEmoji';icon.textContent=name==='Classic Car'?'🚗':c.emoji;
+  const title=document.createElement('b');title.textContent=name;
+  const desc=document.createElement('p');desc.textContent=name==='Classic Car'?'Original car':c.team+' RACER';
+  const b=document.createElement('button');
+  b.textContent=data.owned.includes(name)?(data.selected===name?'EQUIPPED':'SELECT'):'BUY / SELECT';
+  b.onclick=()=>buyCar(name);card.append(icon,title,desc,b);grid.append(card);
+ });
 }
-
-function world2Unlocked(){
- return ['Easy','Hard','Impossible'].every(k=>data.winsByMode[k]>=5);
-}
-
 function buyCar(name){
- if(name===SECRET_CAR&&!data.secretCarUnlocked)return;
-
- if(data.owned.includes(name)){
-  data.selected=name;
-  save();
-  render();
-  drawRace();
-  return;
- }
-
- const cost=prices[name];
- if(!cost)return;
-
- if(data.turkey<cost)
-  return alert('You need '+cost.toLocaleString()+' Turkey.');
-
- if(!confirm('Buy '+name+' for '+cost.toLocaleString()+' Turkey?'))return;
-
- data.turkey-=cost;
- data.owned.push(name);
- data.selected=name;
-
- save();
- render();
- drawRace();
+ if(data.owned.includes(name)){data.selected=name;save();render();drawRace();return;}
+ const c=roster[name];if(!c||!c.price)return;
+ if(data.candyCanes<c.price)return alert('You need '+c.price.toLocaleString()+' Candy Canes.');
+ if(!confirm('Buy '+name+' for '+c.price.toLocaleString()+' Candy Canes?'))return;
+ data.candyCanes-=c.price;data.owned.push(name);data.selected=name;save();render();drawRace();
 }
-
-function chooseMode(m){
- mode=m;
- document.querySelectorAll('[data-mode]').forEach(b=>
-  b.classList.toggle('selected',b.dataset.mode===m)
- );
-}
-
-function chooseMath(t){
- mathType=t;
- $('mathTypeLabel').textContent=t;
- closePanels();
- render();
-}
-
-function openMathModes(){
- if(raceActive)return;
- hideAll();
- $('mathMenu').classList.remove('hidden');
-}
-
-function openAccount(){
- if(raceActive)return;
- hideAll();
- $('accountPanel').classList.remove('hidden');
-}
-
-function openAdmin(){
- if(raceActive)return;
- hideAll();
- $('adminPanel').classList.remove('hidden');
-}
-
-function openOwner(){
- if(raceActive)return;
- hideAll();
- $('ownerPanel').classList.remove('hidden');
-}
-
+function chooseMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('selected',b.dataset.mode===m));}
+function chooseMath(t){mathType=t;$('mathTypeLabel').textContent=t;closePanels();}
 function hideAll(){
- [
-  'home','mathMenu','accountPanel','ownerPanel',
-  'adminPanel','ownerWorld','adminWorld','world2','game'
- ].forEach(id=>$(id).classList.add('hidden'));
-
+ ['home','mathMenu','accountPanel','ownerPanel','adminPanel','ownerWorld','adminWorld','world2','christmasWorld','santaWorld','game'].forEach(id=>$(id).classList.add('hidden'));
  $('topbar').classList.add('hidden');
 }
-
 function closePanels(){
- ['mathMenu','accountPanel','ownerPanel','adminPanel'].forEach(id=>
-  $(id).classList.add('hidden')
- );
-
- $('home').classList.remove('hidden');
- $('topbar').classList.remove('hidden');
-
- render();
+ ['mathMenu','accountPanel','ownerPanel','adminPanel'].forEach(id=>$(id).classList.add('hidden'));
+ $('home').classList.remove('hidden');$('topbar').classList.remove('hidden');render();
 }
+function openMathModes(){if(!raceActive){hideAll();$('mathMenu').classList.remove('hidden');}}
+function openAccount(){if(!raceActive){hideAll();$('accountPanel').classList.remove('hidden');}}
+function openAdmin(){if(!raceActive){hideAll();$('adminPanel').classList.remove('hidden');}}
+function openOwner(){if(!raceActive){hideAll();$('ownerPanel').classList.remove('hidden');}}
 
 function exportAccount(){
- const payload={
-  game:'ThanksgivingTurkeyRacer',
-  version:6,
-  data
- };
-
- $('exportCode').value=
-  'TURKEY6-'+btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+ const payload={game:'ThanksgivingTurkeyRacer',version:8,data};
+ $('exportCode').value='TURKEY8-'+btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
 }
-
 async function copyExport(){
  if(!$('exportCode').value)return alert('Generate a code first.');
-
- try{
-  await navigator.clipboard.writeText($('exportCode').value);
-  alert('Copied!');
- }catch(e){
-  $('exportCode').select();
-  document.execCommand('copy');
- }
+ try{await navigator.clipboard.writeText($('exportCode').value);alert('Copied!');}
+ catch(e){$('exportCode').select();document.execCommand('copy');}
 }
-
 function importAccount(){
  const code=$('importCode').value.trim();
-
- const prefix=[
-  'TURKEY6-','TURKEY5-','TURKEY4-','TURKEY3-','TURKEY2-'
- ].find(p=>code.startsWith(p));
-
+ const prefix=['TURKEY8-','TURKEY7-','TURKEY6-','TURKEY5-','TURKEY4-','TURKEY3-','TURKEY2-'].find(p=>code.startsWith(p));
  if(!prefix)return alert('Invalid account code.');
-
  try{
-  const payload=JSON.parse(
-   decodeURIComponent(escape(atob(code.slice(prefix.length))))
-  );
-
-  if(
-   payload.game!=='ThanksgivingTurkeyRacer'||
-   ![2,3,4,5,6].includes(payload.version)
-  )throw Error();
-
+  const payload=JSON.parse(decodeURIComponent(escape(atob(code.slice(prefix.length)))));
+  if(payload.game!=='ThanksgivingTurkeyRacer'||![2,3,4,5,6,7,8].includes(payload.version))throw Error();
   if(!confirm('Replace saved progress with this account?'))return;
-
-  data=cleanData(payload.data);
-  save();
-  closePanels();
-  alert('Account loaded!');
-  render();
- }catch(e){
-  alert('Invalid or damaged account code.');
- }
-}
-
-function parseBig(s){
- const m=String(s).trim().toLowerCase().replace(/,/g,'')
-  .match(/^(\d+(?:\.\d+)?)(k|m|b|t|qa)?$/);
-
- if(!m)return NaN;
-
- return Number(m[1])*
-  ({k:1e3,m:1e6,b:1e9,t:1e12,qa:1e15}[m[2]]||1);
+  data=cleanData(payload.data);save();closePanels();alert('Account loaded!');render();
+ }catch(e){alert('Invalid or damaged account code.');}
 }
 
 /* ADMIN PANEL */
-
 function adminLogin(){
- if($('adminCode').value===ADMIN_CODE){
-  adminUnlocked=true;
-  $('adminControls').classList.remove('hidden');
-  $('adminStatus').textContent='Admin access granted!';
- }else{
-  $('adminStatus').textContent='Incorrect admin code.';
- }
-
+ if($('adminCode').value===ADMIN_CODE){adminUnlocked=true;$('adminControls').classList.remove('hidden');$('adminStatus').textContent='Admin access granted!';}
+ else $('adminStatus').textContent='Incorrect admin code.';
  $('adminCode').value='';
 }
-
-function adminLogout(){
- adminUnlocked=false;
- $('adminControls').classList.add('hidden');
- $('adminStatus').textContent='Admin panel locked.';
-}
-
+function adminLogout(){adminUnlocked=false;$('adminControls').classList.add('hidden');$('adminStatus').textContent='Admin panel locked.';}
 function adminGiveTurkey(){
  if(!adminUnlocked)return;
-
  const n=parseBig($('adminTurkeyAmount').value);
-
- if(!Number.isFinite(n)||n<1||n>1e12)
-  return alert('Enter an amount from 1 to 1t.');
-
- data.turkey+=Math.floor(n);
- save();
- render();
-
- alert('Added '+Math.floor(n).toLocaleString()+' Turkey!');
+ if(!Number.isFinite(n)||n<1||n>1e12)return alert('Enter an amount from 1 to 1t.');
+ data.candyCanes+=Math.floor(n);save();render();alert('Candy Canes added!');
 }
-
 function adminSetMultiplier(){
  if(!adminUnlocked)return;
-
  const n=Number($('adminMultiplier').value);
-
- if(!Number.isInteger(n)||n<1||n>100)
-  return alert('Multiplier must be 1–100.');
-
- data.adminMultiplier=n;
- save();
-
- alert('Admin multiplier set to '+n+'×.');
+ if(!Number.isInteger(n)||n<1||n>100)return alert('Multiplier must be 1–100.');
+ data.adminMultiplier=n;save();alert('Admin multiplier set to '+n+'×.');
 }
-
 function unlockAdminCar(){
  if(!adminUnlocked)return;
-
- data.adminCar=true;
-
- if(!data.owned.includes('Admin Car'))
-  data.owned.push('Admin Car');
-
- save();
- render();
-
- alert('🔴 ADMIN CAR UNLOCKED!');
+ data.adminCar=true;data.owned.push('Admin Character');save();render();alert('ADMIN CHARACTER UNLOCKED!');
 }
-
-function enterAdminWorld(){
- if(!adminUnlocked)return;
-
- hideAll();
- $('adminWorld').classList.remove('hidden');
- newAdminWorldQuestion();
-}
-
-function leaveAdminWorld(){
- adminWorldActive=false;
- $('adminWorld').classList.add('hidden');
- $('adminPanel').classList.remove('hidden');
- $('topbar').classList.remove('hidden');
-}
-
-function newAdminWorldQuestion(){
- adminWorldActive=true;
-
- const a=randomInt(0,5);
- const b=randomInt(0,5);
-
- adminAnswer=a+b;
-
- $('adminWorldQuestion').textContent=a+' + '+b+' = ?';
- $('adminWorldAnswer').value='';
- $('adminWorldStatus').textContent='Very easy addition. Good luck!';
-}
-
+function enterAdminWorld(){if(!adminUnlocked)return;hideAll();$('adminWorld').classList.remove('hidden');newAdminWorldQuestion();}
+function leaveAdminWorld(){adminWorldActive=false;$('adminWorld').classList.add('hidden');$('adminPanel').classList.remove('hidden');$('topbar').classList.remove('hidden');}
+function newAdminWorldQuestion(){adminWorldActive=true;const a=randomInt(0,5),b=randomInt(0,5);adminAnswer=a+b;$('adminWorldQuestion').textContent=a+' + '+b+' = ?';$('adminWorldAnswer').value='';}
 function submitAdminWorld(){
  if(!adminWorldActive)return;
-
- const raw=$('adminWorldAnswer').value.trim();
- if(raw==='')return alert('Enter your answer.');
-
- const n=Number(raw);
+ const raw=$('adminWorldAnswer').value.trim();if(raw==='')return alert('Enter your answer.');
  adminWorldActive=false;
-
- if(n===adminAnswer){
-  $('adminWorldStatus').textContent='🎉 CORRECT! You won!';
-  alert('Admin World victory!');
- }else{
-  $('adminWorldStatus').textContent='Not quite! Try a new question.';
-  alert('Incorrect answer.');
- }
+ if(Number(raw)===adminAnswer){$('adminWorldStatus').textContent='🎉 CORRECT! You won!';alert('Admin World victory!');}
+ else{$('adminWorldStatus').textContent='Not quite!';alert('Incorrect answer.');}
 }
 
 /* OWNER PANEL */
-
 function ownerLogin(){
- if($('ownerCode').value===OWNER_CODE){
-  ownerUnlocked=true;
-  $('ownerControls').classList.remove('hidden');
-  $('ownerStatus').textContent='Owner unlocked!';
- }else{
-  $('ownerStatus').textContent='Incorrect owner code.';
- }
-
+ if($('ownerCode').value===OWNER_CODE){ownerUnlocked=true;$('ownerControls').classList.remove('hidden');$('ownerStatus').textContent='Owner unlocked!';}
+ else $('ownerStatus').textContent='Incorrect owner code.';
  $('ownerCode').value='';
 }
-
-function ownerLogout(){
- ownerUnlocked=false;
- $('ownerControls').classList.add('hidden');
- $('ownerStatus').textContent='Owner panel locked.';
-}
-
+function ownerLogout(){ownerUnlocked=false;$('ownerControls').classList.add('hidden');$('ownerStatus').textContent='Owner panel locked.';}
 function ownerGive(){
  if(!ownerUnlocked)return;
-
  const n=parseBig($('rewardAmount').value);
-
- if(!Number.isFinite(n)||n<10||n>1e15)
-  return alert('Enter 10 through 1qa.');
-
- data.turkey+=Math.floor(n);
-
- save();
- render();
-
- alert('Turkey added!');
+ if(!Number.isFinite(n)||n<10||n>1e15)return alert('Enter 10 through 1qa.');
+ data.candyCanes+=Math.floor(n);save();render();alert('Candy Canes added!');
 }
-
 function ownerSetMultiplier(){
  if(!ownerUnlocked)return;
-
  const n=Number($('ownerMultiplier').value);
-
- if(!Number.isInteger(n)||n<1||n>10000)
-  return alert('Choose 1–10,000.');
-
- data.multiplier=n;
- save();
-
- alert('Owner multiplier set to '+n+'×.');
+ if(!Number.isInteger(n)||n<1||n>10000)return alert('Choose 1–10,000.');
+ data.multiplier=n;save();alert('Owner multiplier set to '+n+'×.');
 }
-
 function ownerUnlockCars(){
  if(!ownerUnlocked)return;
-
- [
-  'Turkey Car','Pumpkin Pie Car','Leaf Racer',
-  'Corn Cruiser','Golden Turkey','Galaxy Racer',
-  'Dragon Car','Diamond Racer'
- ].forEach(n=>{
-  if(!data.owned.includes(n))data.owned.push(n);
- });
-
- /* SECRET CAR IS NOT UNLOCKED BY THIS COMMAND */
- data.shopUnlocked=true;
-
- save();
- render();
-
- alert('Regular cars unlocked!');
+ Object.entries(roster).forEach(([n,c])=>{if(c.price&&!data.owned.includes(n)&&n!==SECRET_CAR)data.owned.push(n);});
+ data.shopUnlocked=true;save();render();alert('Regular Christmas characters unlocked!');
 }
-
+function ownerUnlockOwnerCar(){
+ if(!ownerUnlocked)return;
+ data.ownerCarUnlocked=true;if(!data.owned.includes('Owner Car'))data.owned.push('Owner Car');
+ save();render();alert('👑 OWNER CAR UNLOCKED!');
+}
 function unlockAngel(){
  if(!ownerUnlocked)return;
-
- if($('angelCode').value!==ANGEL_CODE)
-  return alert('Incorrect Angel code.');
-
- data.angelUnlocked=true;
-
- if(!data.owned.includes('Angel Car'))
-  data.owned.push('Angel Car');
-
- save();
- render();
-
- alert('Angel Car unlocked!');
+ if($('angelCode').value!==ANGEL_CODE)return alert('Incorrect Angel code.');
+ data.angelUnlocked=true;if(!data.owned.includes('Angel Car'))data.owned.push('Angel Car');
+ save();render();alert('Angel Car unlocked!');
 }
-
 function angelFly(){
- if(!ownerUnlocked||!raceActive)
-  return alert('Start a race first.');
-
- playerProgress=Math.min(100,playerProgress+35);
- $('progress').style.width=playerProgress+'%';
-
+ if(!ownerUnlocked||!raceActive)return alert('Start a race first.');
+ playerProgress=Math.min(100,playerProgress+35);$('progress').style.width=playerProgress+'%';
  if(playerProgress>=100)finishRace(true);
 }
-
 function angelTransform(){
- if(!ownerUnlocked||!raceActive)
-  return alert('Start a race first.');
-
- const available=data.owned.filter(n=>cars[n]);
- if(!available.length)return;
-
- const current=raceCarOverride||data.selected;
- const i=(available.indexOf(current)+1)%available.length;
-
- raceCarOverride=available[i];
-
- drawRace();
-
- $('abilityStatus').textContent=
-  '😇 Transformed into '+raceCarOverride+'!';
+ if(!ownerUnlocked||!raceActive)return alert('Start a race first.');
+ const available=data.owned.filter(n=>n==='Angel Car'||n==='Owner Car'||roster[n]);
+ const current=raceRacerOverride||data.selected;
+ raceRacerOverride=available[(available.indexOf(current)+1)%available.length];
+ drawRace();$('abilityStatus').textContent='Transformed into '+raceRacerOverride+'!';
 }
-
-function enterOwnerWorld(){
- if(!ownerUnlocked)return;
-
- hideAll();
- $('ownerWorld').classList.remove('hidden');
- chooseOwnerMode('Easy');
-}
-
-function leaveOwnerWorld(){
- ownerActive=false;
- $('ownerWorld').classList.add('hidden');
- $('ownerPanel').classList.remove('hidden');
- $('topbar').classList.remove('hidden');
-}
-
-function chooseOwnerMode(m){
- ownerMode=m;
-
- document.querySelectorAll('.ownerMode').forEach((b,i)=>
-  b.classList.toggle(
-   'selected',
-   ['Easy','Hard','Impossible'][i]===m
-  )
- );
-
- resetOwnerWorld();
-}
-
+function enterOwnerWorld(){if(!ownerUnlocked)return;hideAll();$('ownerWorld').classList.remove('hidden');chooseOwnerMode('Easy');}
+function leaveOwnerWorld(){ownerActive=false;$('ownerWorld').classList.add('hidden');$('ownerPanel').classList.remove('hidden');$('topbar').classList.remove('hidden');}
+function chooseOwnerMode(m){ownerMode=m;resetOwnerWorld();}
 function resetOwnerWorld(){
- if(!ownerUnlocked)return;
-
- ownerActive=true;
-
- let a,b,ans,q;
-
- if(ownerMode==='Easy'){
-  a=randomInt(2,12);
-  b=randomInt(2,12);
- }else if(ownerMode==='Hard'){
-  a=randomInt(15,75);
-  b=randomInt(12,65);
- }else{
-  a=randomInt(100,999);
-  b=randomInt(100,999);
- }
-
- ans=a*b;
- q=a+' × '+b+' = ?';
-
- ownerAnswer=ans;
-
- $('ownerWorldQuestion').textContent=q;
- $('ownerWorldAnswer').value='';
- $('ownerWorldStatus').textContent='One answer decides the match.';
+ if(!ownerUnlocked)return;ownerActive=true;
+ let a,b;
+ if(ownerMode==='Easy'){a=randomInt(2,12);b=randomInt(2,12);}
+ else if(ownerMode==='Hard'){a=randomInt(15,75);b=randomInt(12,65);}
+ else{a=randomInt(100,999);b=randomInt(100,999);}
+ ownerAnswer=a*b;$('ownerWorldQuestion').textContent=a+' × '+b+' = ?';$('ownerWorldAnswer').value='';$('ownerWorldStatus').textContent='One answer decides the match.';
 }
-
 function submitOwnerWorld(){
  if(!ownerActive)return;
-
- const raw=$('ownerWorldAnswer').value.trim();
- if(raw==='')return alert('Enter an answer.');
-
- const v=Number(raw);
+ const raw=$('ownerWorldAnswer').value.trim();if(raw==='')return alert('Enter an answer.');
  ownerActive=false;
-
- if(v===ownerAnswer){
-  data.ownerWorldWins[ownerMode]++;
-  save();
-
-  $('ownerWorldStatus').textContent='👑 YOU WIN!';
-  alert('Owner World victory!');
- }else{
-  $('ownerWorldStatus').textContent='Wrong answer. The bot won.';
-  alert('The bot won.');
- }
+ if(Number(raw)===ownerAnswer){data.ownerWorldWins[ownerMode]++;save();$('ownerWorldStatus').textContent='👑 YOU WIN!';alert('Owner World victory!');}
+ else{$('ownerWorldStatus').textContent='Wrong answer. The bot won.';alert('The bot won.');}
 }
 
 /* WORLD 2 */
-
-function enterWorld2(){
- if(!world2Unlocked())return;
-
- hideAll();
- $('world2').classList.remove('hidden');
- newWorld2Question();
-}
-
-function leaveWorld2(){
- world2Active=false;
- $('world2').classList.add('hidden');
- $('home').classList.remove('hidden');
- $('topbar').classList.remove('hidden');
- render();
-}
-
-function newWorld2Question(){
- world2Active=true;
-
- const a=randomInt(10,20);
- const b=randomInt(10,20);
-
- world2Answer=a*b;
-
- $('world2Question').textContent=a+' × '+b+' = ?';
- $('world2Answer').value='';
- $('world2Status').textContent='Multiply the two numbers!';
-}
-
+function enterWorld2(){if(!['Easy','Hard','Impossible'].every(k=>data.winsByMode[k]>=5))return;hideAll();$('world2').classList.remove('hidden');newWorld2Question();}
+function leaveWorld2(){world2Active=false;$('world2').classList.add('hidden');$('home').classList.remove('hidden');$('topbar').classList.remove('hidden');render();}
+function newWorld2Question(){world2Active=true;const a=randomInt(10,20),b=randomInt(10,20);world2Answer=a*b;$('world2Question').textContent=a+' × '+b+' = ?';$('world2Answer').value='';$('world2Status').textContent='Multiply the two numbers!';}
 function submitWorld2(){
  if(!world2Active)return;
-
- const raw=$('world2Answer').value.trim();
- if(raw==='')return alert('Enter an answer.');
-
- const n=Number(raw);
+ const raw=$('world2Answer').value.trim();if(raw==='')return alert('Enter an answer.');
  world2Active=false;
-
- if(n===world2Answer){
-  $('world2Status').textContent='🌌 CORRECT! You won!';
-  alert('World 2 victory!');
- }else{
-  $('world2Status').textContent='Not quite! Try another question.';
-  alert('Incorrect. Try again!');
- }
+ if(Number(raw)===world2Answer){$('world2Status').textContent='🌌 CORRECT! You won!';alert('World 2 victory!');}
+ else{$('world2Status').textContent='Not quite! Try another question.';alert('Incorrect. Try again!');}
 }
 
-/* NORMAL RACES */
-
-function randomInt(a,b){
- return Math.floor(Math.random()*(b-a+1))+a;
+/* CHRISTMAS WORLD */
+function enterChristmasWorld(){hideAll();$('christmasWorld').classList.remove('hidden');newChristmasQuestion();}
+function leaveChristmasWorld(){christmasActive=false;$('christmasWorld').classList.add('hidden');$('home').classList.remove('hidden');$('topbar').classList.remove('hidden');render();}
+function newChristmasQuestion(){
+ christmasActive=true;const a=randomInt(12,30),b=randomInt(12,30);
+ christmasAnswer=a*b;$('christmasQuestion').textContent=a+' × '+b+' = ?';
+ $('christmasAnswer').value='';$('christmasStatus').textContent='Answer correctly to earn 100 Candy Canes!';
+}
+function submitChristmasWorld(){
+ if(!christmasActive)return;
+ const raw=$('christmasAnswer').value.trim();if(raw==='')return alert('Enter an answer.');
+ if(Number(raw)===christmasAnswer){data.candyCanes+=100;save();render();$('christmasStatus').textContent='🎁 Correct! +100 Candy Canes!';alert('You earned 100 Candy Canes!');}
+ else $('christmasStatus').textContent='❄️ Incorrect! Try another question.';
+ christmasActive=false;
 }
 
-function round2(n){
- return Math.round((n+Number.EPSILON)*100)/100;
+/* SANTA BOSS */
+function enterSantaRace(){
+ hideAll();$('santaWorld').classList.remove('hidden');santaHP=100;
+ $('santaHealth').textContent=santaHP;$('santaHealthBar').style.width='100%';
+ santaActive=true;newSantaQuestion();
+}
+function leaveSantaRace(){
+ santaActive=false;$('santaWorld').classList.add('hidden');
+ $('home').classList.remove('hidden');$('topbar').classList.remove('hidden');render();
+}
+function newSantaQuestion(){
+ if(!santaActive)return;
+ const a=randomInt(12,35),b=randomInt(12,35);santaAnswer=a*b;
+ $('santaQuestion').textContent=a+' × '+b+' = ?';$('santaAnswer').value='';
+}
+function submitSantaAnswer(){
+ if(!santaActive)return;
+ const raw=$('santaAnswer').value.trim();if(raw==='')return alert('Enter an answer.');
+ if(Number(raw)===santaAnswer){
+  santaHP=Math.max(0,santaHP-20);$('santaHealth').textContent=santaHP;$('santaHealthBar').style.width=santaHP+'%';
+  if(santaHP===0){santaActive=false;data.candyCanes+=5000;save();render();$('santaStatus').textContent='🎅 SANTA DEFEATED! +5,000 Candy Canes!';alert('YOU DEFEATED SANTA! You earned 5,000 Candy Canes!');return;}
+  $('santaStatus').textContent='🎯 Hit! Santa lost 20 health!';
+ }else $('santaStatus').textContent='Santa dodged your attack! Try again.';
+ newSantaQuestion();
 }
 
+/* DAILY GIFT */
+function dailyGift(){
+ if(Date.now()-spinLast<DAY)return;
+ spinLast=Date.now();localStorage.setItem('christmasGift_v1',String(spinLast));
+ const rewards=[100,250,500,1000,2500,5000,10000];
+ const reward=rewards[randomInt(0,rewards.length-1)];
+ data.candyCanes+=reward;save();render();
+ $('giftStatus').textContent='🎁 You received '+reward.toLocaleString()+' Candy Canes!';
+}
+
+/* MATH AND RACING */
+function round2(n){return Math.round((n+Number.EPSILON)*100)/100;}
 function makeQuestion(){
  let a,b,r,op,display;
-
- if(mathType==='Multiplication'){
-  a=randomInt(0,12);
-  b=randomInt(0,12);
-  r=a*b;
-  display=a+' × '+b+' = ?';
- }else if(mathType==='Division'){
-  b=randomInt(1,12);
-  r=randomInt(0,12);
-  a=b*r;
-  display=a+' ÷ '+b+' = ?';
- }else{
-  a=round2(randomInt(10,99)/10);
-  b=round2(randomInt(10,50)/10);
-
-  if(mathType==='Decimal Addition'){
-   op='+';
-   r=round2(a+b);
-  }else if(mathType==='Decimal Subtraction'){
-   if(b>a)[a,b]=[b,a];
-   op='−';
-   r=round2(a-b);
-  }else if(mathType==='Decimal Multiplication'){
-   op='×';
-   r=round2(a*b);
-  }else{
-   b=round2(randomInt(2,20)/10);
-   r=round2(randomInt(10,50)/10);
-   a=round2(b*r);
-   op='÷';
-  }
-
+ if(mathType==='Multiplication'){a=randomInt(0,12);b=randomInt(0,12);r=a*b;display=a+' × '+b+' = ?';}
+ else if(mathType==='Division'){b=randomInt(1,12);r=randomInt(0,12);a=b*r;display=a+' ÷ '+b+' = ?';}
+ else{
+  a=round2(randomInt(10,99)/10);b=round2(randomInt(10,50)/10);
+  if(mathType==='Decimal Addition'){op='+';r=round2(a+b);}
+  else if(mathType==='Decimal Subtraction'){if(b>a)[a,b]=[b,a];op='−';r=round2(a-b);}
+  else if(mathType==='Decimal Multiplication'){op='×';r=round2(a*b);}
+  else{b=round2(randomInt(2,20)/10);r=round2(randomInt(10,50)/10);a=round2(b*r);op='÷';}
   display=a.toFixed(1)+' '+op+' '+b.toFixed(1)+' = ?';
  }
-
  return {answer:r,display};
 }
-
 function makeChoices(answer){
  const s=new Set([answer]);
-
  while(s.size<4){
-  let v=Number.isInteger(answer)
-   ?answer+randomInt(-12,12)
-   :round2(answer+randomInt(-30,30)/10);
-
-  if(v<0)v=Math.abs(v)+1;
-  if(v!==answer)s.add(v);
+  let v=Number.isInteger(answer)?answer+randomInt(-12,12):round2(answer+randomInt(-30,30)/10);
+  if(v<0)v=Math.abs(v)+1;if(v!==answer)s.add(v);
  }
-
  return [...s].sort(()=>Math.random()-.5);
 }
-
-/* SECRET UNLOCK AND INSTANT WIN CHECK */
-
-function checkSecretCar(){
- if(mode!=='Impossible'||!raceActive)return false;
-
- if(
-  !data.secretCarUnlocked&&
-  secretWrong>=4&&
-  secretCorrect>=2
- ){
-  data.secretCarUnlocked=true;
-
-  if(!data.owned.includes(SECRET_CAR))
-   data.owned.push(SECRET_CAR);
-
-  save();
-  render();
-
-  $('abilityStatus').textContent='🔮 SECRET CAR UNLOCKED!';
-
-  alert(
-   '🔮 SECRET CAR UNLOCKED!\n\n'+
-   'You got 4 wrong and 2 correct in Impossible Mode!\n\n'+
-   'Return to the garage to equip your Secret Car.'
-  );
- }
-
- if(
-  data.selected===SECRET_CAR&&
-  secretWrong>=1&&
-  secretCorrect>=1
- ){
-  $('feedback').textContent='🔮 SECRET CAR INSTANT WIN!';
-  $('abilityStatus').textContent='SECRET POWER ACTIVATED!';
-
-  playerProgress=100;
-  $('progress').style.width='100%';
-
-  finishRace(true);
-  return true;
- }
-
- return false;
-}
-
 function startRace(){
- clearInterval(questionTimer);
- clearTimeout(nextTimer);
- clearInterval(uiTimer);
-
- raceActive=true;
- finishStarted=false;
- questionLock=false;
-
- correct=0;
- streak=0;
-
- /* RESET SECRET COMBINATION */
- secretCorrect=0;
- secretWrong=0;
-
- playerProgress=0;
- rivalProgress=0;
- playerX=0;
- steer=0;
-
- raceCarOverride=null;
- angelInstant=data.selected==='Angel Car';
-
- raceStart=Date.now();
- lastDraw=performance.now();
-
+ clearInterval(questionTimer);clearTimeout(nextTimer);clearInterval(uiTimer);
+ raceActive=true;finishStarted=false;questionLock=false;correct=0;streak=0;
+ secretCorrect=0;secretWrong=0;playerProgress=0;rivalProgress=0;playerX=0;steer=0;
+ raceRacerOverride=null;angelInstant=data.selected==='Angel Car';raceStart=Date.now();lastDraw=performance.now();
  goal=mode==='Easy'?10:mode==='Hard'?12:15;
-
- hideAll();
- $('game').classList.remove('hidden');
-
- $('modeLabel').textContent=mode.toUpperCase();
- $('mathLabel').textContent=mathType.toUpperCase();
-
+ hideAll();$('game').classList.remove('hidden');
+ $('modeLabel').textContent=mode.toUpperCase();$('mathLabel').textContent=mathType.toUpperCase();
  $('goalCount').textContent=angelInstant?'1':goal;
- $('correctCount').textContent='0';
- $('streakCount').textContent='0';
- $('progress').style.width='0%';
-
- $('feedback').textContent=angelInstant
-  ?'😇 One correct answer wins!'
-  :'';
-
- $('typedArea').classList.toggle('hidden',mode==='Easy');
- $('choiceArea').classList.toggle('hidden',mode!=='Easy');
-
- $('abilityStatus').textContent='Race started!';
-
- if(data.selected===SECRET_CAR&&mode==='Impossible'){
-  $('abilityName').textContent='🔮 SECRET POWER';
-  $('abilityStatus').textContent=
-   'Get 1 wrong and 1 correct to win instantly!';
- }else{
-  $('abilityName').textContent='Your ability';
- }
-
- resizeRace();
- render();
- nextQuestion();
-
- uiTimer=setInterval(()=>{
-  $('elapsed').textContent=
-   ((Date.now()-raceStart)/1000).toFixed(1);
- },100);
+ $('correctCount').textContent='0';$('streakCount').textContent='0';$('progress').style.width='0%';
+ $('feedback').textContent=angelInstant?'😇 One correct answer wins!':'';
+ $('typedArea').classList.toggle('hidden',mode==='Easy');$('choiceArea').classList.toggle('hidden',mode!=='Easy');
+ $('playerRaceLabel').textContent=data.selected;
+ $('abilityStatus').textContent=data.selected===SECRET_CAR&&mode==='Impossible'?'🔮 Get 1 wrong and 1 correct to win instantly!':'Race started!';
+ $('abilityName').textContent=data.selected+' ability';
+ resizeRace();render();nextQuestion();
+ uiTimer=setInterval(()=>$('elapsed').textContent=((Date.now()-raceStart)/1000).toFixed(1),100);
 }
-
 function nextQuestion(){
- if(!raceActive)return;
-
- clearInterval(questionTimer);
- questionLock=false;
-
- const q=makeQuestion();
- answerValue=q.answer;
-
- $('question').textContent=q.display;
- $('feedback').textContent='';
+ if(!raceActive)return;clearInterval(questionTimer);questionLock=false;
+ const q=makeQuestion();answerValue=q.answer;$('question').textContent=q.display;$('feedback').textContent='';
  $('questionPrompt').textContent='Solve the problem:';
-
  if(mode==='Easy'){
   $('choiceArea').replaceChildren();
-
-  makeChoices(answerValue).forEach(v=>{
-   const b=document.createElement('button');
-   b.textContent=v;
-   b.onclick=()=>submitAnswer(v);
-   $('choiceArea').append(b);
-  });
- }else{
-  $('answer').value='';
- }
-
+  makeChoices(answerValue).forEach(v=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>submitAnswer(v);$('choiceArea').append(b);});
+ }else $('answer').value='';
  if(mode==='Impossible'){
-  let seconds=4;
-  $('timer').textContent=seconds;
-
-  questionTimer=setInterval(()=>{
-   seconds--;
-   $('timer').textContent=seconds;
-
-   if(seconds<=0){
-    clearInterval(questionTimer);
-    wrongAnswer('Time is up!');
-   }
-  },1000);
- }else{
-  $('timer').textContent='—';
- }
+  let seconds=4;$('timer').textContent=seconds;
+  questionTimer=setInterval(()=>{seconds--;$('timer').textContent=seconds;if(seconds<=0){clearInterval(questionTimer);wrongAnswer('Time is up!');}},1000);
+ }else $('timer').textContent='—';
 }
-
-function submitTyped(){
- if(
-  raceActive&&
-  mode!=='Easy'&&
-  !questionLock&&
-  $('answer').value.trim()!==''
- ){
-  submitAnswer($('answer').value);
+function submitTyped(){if(raceActive&&mode!=='Easy'&&!questionLock&&$('answer').value.trim()!=='')submitAnswer($('answer').value);}
+$('answer').addEventListener('keydown',e=>{if(e.key==='Enter')submitTyped();});
+function checkSecretCar(){
+ if(mode!=='Impossible'||!raceActive)return false;
+ if(!data.christmasSecretUnlocked&&secretWrong>=4&&secretCorrect>=2){
+  data.christmasSecretUnlocked=true;data.owned.push(SECRET_CAR);save();render();
+  $('abilityStatus').textContent='🔮 SECRET CHRISTMAS CHARACTER UNLOCKED!';
+  alert('🎄 SECRET CHRISTMAS CHARACTER UNLOCKED! Check your garage!');
  }
+ if(data.selected===SECRET_CAR&&secretWrong>=1&&secretCorrect>=1){
+  $('feedback').textContent='🔮 SECRET RACER INSTANT WIN!';playerProgress=100;$('progress').style.width='100%';finishRace(true);return true;
+ }
+ return false;
 }
-
-$('answer').addEventListener('keydown',e=>{
- if(e.key==='Enter')submitTyped();
-});
-
 function submitAnswer(v){
- if(!raceActive||questionLock)return;
-
- questionLock=true;
- clearInterval(questionTimer);
-
+ if(!raceActive||questionLock)return;questionLock=true;clearInterval(questionTimer);
  const n=Number(String(v).trim());
-
- if(
-  String(v).trim()!==''&&
-  Number.isFinite(n)&&
-  Math.abs(n-answerValue)<.0001
- ){
-  correct++;
-  streak++;
-
-  /* COUNT CORRECT IMPOSSIBLE ANSWERS */
-  if(mode==='Impossible')secretCorrect++;
-
-  const earned=Math.floor(
-   streak*10*data.multiplier*data.adminMultiplier
-  );
-
-  data.turkey+=earned;
-
-  const step=100/goal;
-  playerProgress=Math.min(100,playerProgress+step);
-
-  $('correctCount').textContent=correct;
-  $('streakCount').textContent=streak;
-  $('feedback').textContent='Correct! +'+earned+' Turkey!';
-
-  save();
-  render();
-
-  $('progress').style.width=playerProgress+'%';
-  drawRace();
-
-  /* SECRET CHECK COMES BEFORE NORMAL WIN */
+ if(String(v).trim()!==''&&Number.isFinite(n)&&Math.abs(n-answerValue)<.0001){
+  correct++;streak++;if(mode==='Impossible')secretCorrect++;
+  const earned=Math.floor(streak*10*data.multiplier*data.adminMultiplier);
+  data.candyCanes+=earned;playerProgress=Math.min(100,playerProgress+100/goal);
+  $('correctCount').textContent=correct;$('streakCount').textContent=streak;
+  $('feedback').textContent='Correct! +'+earned+' Candy Canes!';
+  save();render();$('progress').style.width=playerProgress+'%';drawRace();
   if(checkSecretCar())return;
-
-  if(angelInstant||correct>=goal||playerProgress>=100){
-   finishRace(true);
-   return;
-  }
-
-  moveRival();
-
-  nextTimer=setTimeout(()=>{
-   if(raceActive)nextQuestion();
-  },450);
-
- }else{
-  wrongAnswer('Not quite! Streak reset.');
- }
+  if(angelInstant||correct>=goal||playerProgress>=100){finishRace(true);return;}
+  moveRival();nextTimer=setTimeout(()=>{if(raceActive)nextQuestion();},450);
+ }else wrongAnswer('Not quite! Streak reset.');
 }
-
 function wrongAnswer(msg){
  if(!raceActive||questionLock&&msg==='Time is up!')return;
-
- streak=0;
- $('streakCount').textContent='0';
-
- questionLock=true;
- clearInterval(questionTimer);
-
- /* COUNT WRONG IMPOSSIBLE ANSWERS, INCLUDING TIMEOUTS */
+ streak=0;$('streakCount').textContent='0';questionLock=true;clearInterval(questionTimer);
  if(mode==='Impossible')secretWrong++;
-
- $('feedback').textContent=msg;
-
- /* SECRET CAR CAN WIN ON A WRONG ANSWER TOO */
- if(checkSecretCar())return;
-
- moveRival();
-
- nextTimer=setTimeout(()=>{
-  if(raceActive)nextQuestion();
- },650);
+ $('feedback').textContent=msg;if(checkSecretCar())return;
+ moveRival();nextTimer=setTimeout(()=>{if(raceActive)nextQuestion();},650);
 }
-
-function moveRival(){
- if(mode==='Impossible')return;
-
- rivalProgress+=mode==='Easy'?5:8;
-
- drawRace();
-
- if(rivalProgress>=100)
-  finishRace(false);
-}
-
+function moveRival(){if(mode==='Impossible')return;rivalProgress+=mode==='Easy'?5:8;drawRace();if(rivalProgress>=100)finishRace(false);}
 function finishRace(won){
- if(!raceActive||finishStarted)return;
-
- finishStarted=true;
- raceActive=false;
-
- clearInterval(questionTimer);
- clearTimeout(nextTimer);
- clearInterval(uiTimer);
-
+ if(!raceActive||finishStarted)return;finishStarted=true;raceActive=false;
+ clearInterval(questionTimer);clearTimeout(nextTimer);clearInterval(uiTimer);
  let bonus=0;
-
  if(won){
-  data.wins++;
-
-  data.winsByMode[mode]=Math.min(
-   5,
-   data.winsByMode[mode]+1
-  );
-
-  bonus=Math.floor(
-   100*data.multiplier*data.adminMultiplier
-  );
-
-  data.turkey+=bonus;
-
-  $('feedback').textContent=
-   '🏆 YOU WON! +'+bonus+' bonus Turkey!';
- }else{
-  $('feedback').textContent=
-   'The rival won this race. Try again!';
- }
-
- save();
- render();
- drawRace();
-
- alert(
-  won
-   ?'🏆 YOU WON! You earned '+bonus+' bonus Turkey!'
-   :'The rival won this race. Keep practicing!'
- );
+  data.wins++;data.winsByMode[mode]=Math.min(5,data.winsByMode[mode]+1);
+  bonus=Math.floor(100*data.multiplier*data.adminMultiplier);data.candyCanes+=bonus;
+  $('feedback').textContent='🏆 YOU WON! +'+bonus+' Candy Canes!';
+ }else $('feedback').textContent='The rival won this race. Try again!';
+ save();render();drawRace();
+ alert(won?'🏆 YOU WON! You earned '+bonus+' Candy Canes!':'The rival won this race. Keep practicing!');
 }
-
 function quitRace(){
- raceActive=false;
-
- clearInterval(questionTimer);
- clearTimeout(nextTimer);
- clearInterval(uiTimer);
-
- $('game').classList.add('hidden');
- $('home').classList.remove('hidden');
- $('topbar').classList.remove('hidden');
-
- render();
- drawRace();
+ raceActive=false;clearInterval(questionTimer);clearTimeout(nextTimer);clearInterval(uiTimer);
+ $('game').classList.add('hidden');$('home').classList.remove('hidden');$('topbar').classList.remove('hidden');render();drawRace();
 }
-
-/* CAR ABILITIES */
-
-function selectedAbility(){
- return data.selected==='Angel Car'
-  ?'angel'
-  :data.selected==='Admin Car'
-   ?'admin'
-   :data.selected===SECRET_CAR
-    ?'secret'
-    :null;
-}
-
 function activateAbility(){
  if(!raceActive)return;
-
- if(selectedAbility()==='angel'){
-  angelFly();
-  return;
- }
-
- if(selectedAbility()==='admin'){
-  playerProgress=Math.min(100,playerProgress+20);
-  $('progress').style.width=playerProgress+'%';
-
-  if(playerProgress>=100)finishRace(true);
-  return;
- }
-
- if(selectedAbility()==='secret'){
-  $('abilityStatus').textContent=
-   '🔮 Answer 1 wrong and 1 right in Impossible Mode!';
- }
+ if(data.selected==='Angel Car'){angelFly();return;}
+ if(data.selected==='Owner Car'){playerProgress=Math.min(100,playerProgress+25);$('progress').style.width=playerProgress+'%';if(playerProgress>=100)finishRace(true);return;}
+ if(data.selected==='Admin Character'){playerProgress=Math.min(100,playerProgress+20);$('progress').style.width=playerProgress+'%';if(playerProgress>=100)finishRace(true);return;}
+ if(data.selected===SECRET_CAR)$('abilityStatus').textContent='🔮 Get 1 wrong and 1 right in Impossible Mode!';
+ if(data.selected==='The Grinch')$('abilityStatus').textContent='💚 Grinch boost activated!';
 }
 
-/* DAILY SPIN */
-
-function dailySpin(){
- if(Date.now()-spinLast<DAY)return;
-
- spinLast=Date.now();
-
- localStorage.setItem(
-  'turkeyRacer_dailySpin_v1',
-  String(spinLast)
- );
-
- const rewards=[100,250,500,1000,2500,5000];
- const reward=rewards[randomInt(0,rewards.length-1)];
-
- data.turkey+=reward;
-
- save();
- render();
-
- $('spinStatus').textContent=
-  '🎉 You won '+reward.toLocaleString()+' Turkey!';
-}
-
-/* DRAW ACTUAL CAR BODIES */
-
-function drawCar(x,y,name,scale=1){
- const spec=cars[name]||cars['Classic Car'];
-
- ctx.save();
- ctx.translate(x,y);
- ctx.scale(scale,scale);
-
- ctx.fillStyle='rgba(0,0,0,.25)';
- ctx.beginPath();
- ctx.ellipse(0,25,34,9,0,0,Math.PI*2);
- ctx.fill();
-
- ctx.fillStyle=spec.wheel;
- ctx.beginPath();
- ctx.arc(-20,15,9,0,Math.PI*2);
- ctx.arc(20,15,9,0,Math.PI*2);
- ctx.fill();
-
- ctx.fillStyle=spec.body;
- ctx.beginPath();
- ctx.roundRect(-34,-12,68,32,10);
- ctx.fill();
-
- ctx.beginPath();
- ctx.roundRect(-21,-29,42,22,8);
- ctx.fill();
-
- ctx.fillStyle=spec.window;
- ctx.beginPath();
- ctx.roundRect(-15,-25,30,14,4);
- ctx.fill();
-
- ctx.fillStyle='#fff5b5';
- ctx.fillRect(-31,-5,6,7);
- ctx.fillRect(25,-5,6,7);
-
- if(name==='Admin Car'){
-  ctx.fillStyle='#fff';
-  ctx.fillRect(-9,-35,18,5);
+/* CHARACTER DRAWING */
+function drawRacer(x,y,name,scale=1){
+ ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+ const c=roster[name];
+ if(!c||name==='Classic Car'||name==='Owner Car'||name==='Angel Car'||name==='Admin Character'){
+  const body=name==='Owner Car'?'#d4aaff':name==='Angel Car'?'#fff5d9':name==='Admin Character'?'#e52d39':'#d7dce4';
+  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,25,34,9,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#211b18';ctx.beginPath();ctx.arc(-20,15,9,0,Math.PI*2);ctx.arc(20,15,9,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=body;ctx.beginPath();ctx.roundRect(-34,-12,68,32,10);ctx.fill();
+  ctx.beginPath();ctx.roundRect(-21,-29,42,22,8);ctx.fill();
+  ctx.fillStyle='#a9d7df';ctx.beginPath();ctx.roundRect(-15,-25,30,14,4);ctx.fill();
+  if(name==='Angel Car'){ctx.font='25px Arial';ctx.fillText('😇',-14,-35);}
+  ctx.restore();return;
  }
-
- if(name==='Angel Car'){
-  ctx.strokeStyle='#fff';
-  ctx.lineWidth=4;
-  ctx.beginPath();
-  ctx.ellipse(-34,-8,14,7,-.5,0,Math.PI*2);
-  ctx.ellipse(34,-8,14,7,.5,0,Math.PI*2);
-  ctx.stroke();
- }
-
- /* SECRET CAR HAS PURPLE NEON DETAILS */
- if(name===SECRET_CAR){
-  ctx.strokeStyle='#b000ff';
-  ctx.lineWidth=3;
-  ctx.strokeRect(-29,-10,58,24);
-
-  ctx.fillStyle='#ff1744';
-  ctx.fillRect(-13,-32,26,5);
-
-  ctx.fillStyle='#ad00ff';
-  ctx.fillRect(-30,18,60,4);
- }
-
+ ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(0,28,30,8,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=c.color;ctx.beginPath();ctx.ellipse(0,5,23,27,0,0,Math.PI*2);ctx.fill();
+ ctx.font='42px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(c.emoji,0,-5);
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-7,-10,3,0,Math.PI*2);ctx.arc(7,-10,3,0,Math.PI*2);ctx.fill();
  ctx.restore();
 }
-
 function resizeRace(){
- const r=$('raceViewport').getBoundingClientRect();
- const dpr=Math.min(devicePixelRatio||1,2);
-
- cw=Math.max(300,r.width);
- ch=Math.max(220,r.height);
-
- canvas.width=cw*dpr;
- canvas.height=ch*dpr;
-
- ctx.setTransform(dpr,0,0,dpr,0,0);
- drawRace();
+ const r=$('raceViewport').getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+ cw=Math.max(300,r.width);ch=Math.max(220,r.height);canvas.width=cw*dpr;canvas.height=ch*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);drawRace();
 }
-
 function drawRace(){
- if(!ctx)return;
-
- ctx.clearRect(0,0,cw,ch);
-
- const sky=ctx.createLinearGradient(0,0,0,ch);
- sky.addColorStop(0,'#e9a653');
- sky.addColorStop(1,'#b97839');
-
- ctx.fillStyle=sky;
- ctx.fillRect(0,0,cw,ch);
-
- for(let i=0;i<8;i++){
-  const y=(i*75+roadOffset)%(ch+80)-30;
-
-  ctx.fillStyle='#633b25';
-  ctx.fillRect(35,y,10,28);
-
-  ctx.fillStyle='#b54e28';
-  ctx.beginPath();
-  ctx.arc(40,y-12,20,0,Math.PI*2);
-  ctx.fill();
-
-  ctx.fillStyle='#633b25';
-  ctx.fillRect(cw-45,y+20,10,28);
-
-  ctx.fillStyle='#b54e28';
-  ctx.beginPath();
-  ctx.arc(cw-40,y+8,20,0,Math.PI*2);
-  ctx.fill();
+ if(!ctx)return;ctx.clearRect(0,0,cw,ch);
+ const sky=ctx.createLinearGradient(0,0,0,ch);sky.addColorStop(0,'#a9ddf4');sky.addColorStop(1,'#e8f5fa');
+ ctx.fillStyle=sky;ctx.fillRect(0,0,cw,ch);
+ for(let i=0;i<12;i++){
+  const y=(i*65+roadOffset)%(ch+70)-20;
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(30,y,3,0,Math.PI*2);ctx.arc(cw-30,y+18,3,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#17633f';ctx.fillRect(40,y+10,8,30);
+  ctx.beginPath();ctx.moveTo(44,y-25);ctx.lineTo(18,y+18);ctx.lineTo(70,y+18);ctx.closePath();ctx.fill();
+  ctx.fillRect(cw-48,y+10,8,30);
+  ctx.beginPath();ctx.moveTo(cw-44,y-25);ctx.lineTo(cw-70,y+18);ctx.lineTo(cw-18,y+18);ctx.closePath();ctx.fill();
  }
-
- const rw=Math.min(cw*.68,650);
- const rx=(cw-rw)/2;
-
- ctx.fillStyle='#514b45';
- ctx.fillRect(rx,0,rw,ch);
-
- ctx.strokeStyle='#fff0c2';
- ctx.lineWidth=5;
- ctx.setLineDash([28,24]);
- ctx.lineDashOffset=-roadOffset;
-
- ctx.beginPath();
- ctx.moveTo(cw/2,0);
- ctx.lineTo(cw/2,ch);
- ctx.stroke();
-
- ctx.setLineDash([]);
-
- const lane=rw/3;
- const px=rx+lane*1.5+playerX*lane*.5;
-
- drawCar(
-  px,
-  ch*.78-Math.min(playerProgress,100)*ch*.003,
-  raceCarOverride||data.selected,
-  1
- );
-
- drawCar(
-  rx+lane*2.35,
-  ch*.34-(rivalProgress-playerProgress)*1.7,
-  'Classic Car',
-  .82
- );
-
- if(mode==='Impossible'){
-  ctx.font='28px Arial';
-  ctx.textAlign='center';
-  ctx.fillText(
-   '😈🦃',
-   rx+lane*2.35,
-   ch*.34-(rivalProgress-playerProgress)*1.7-48
-  );
- }
-
+ const rw=Math.min(cw*.68,650),rx=(cw-rw)/2;
+ ctx.fillStyle='#66717b';ctx.fillRect(rx,0,rw,ch);
+ ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.setLineDash([28,24]);ctx.lineDashOffset=-roadOffset;
+ ctx.beginPath();ctx.moveTo(cw/2,0);ctx.lineTo(cw/2,ch);ctx.stroke();ctx.setLineDash([]);
+ const lane=rw/3,px=rx+lane*1.5+playerX*lane*.5;
+ drawRacer(px,ch*.78-Math.min(playerProgress,100)*ch*.003,raceRacerOverride||data.selected,1);
+ drawRacer(rx+lane*2.35,ch*.34-(rivalProgress-playerProgress)*1.7,'Santa Claus',.9);
  if(!raceActive){
-  ctx.fillStyle='rgba(52,30,18,.75)';
-  ctx.fillRect(cw*.2,ch*.42,cw*.6,55);
-
-  ctx.fillStyle='#ffe3a1';
-  ctx.font='bold 20px Arial';
-  ctx.textAlign='center';
-
-  ctx.fillText(
-   'READY TO RACE?',
-   cw/2,
-   ch*.42+35
-  );
+  ctx.fillStyle='rgba(16,43,39,.8)';ctx.fillRect(cw*.2,ch*.42,cw*.6,55);
+  ctx.fillStyle='#ffe3a1';ctx.font='bold 20px Arial';ctx.textAlign='center';
+  ctx.fillText('READY TO RACE?',cw/2,ch*.42+35);
  }
 }
-
 function animate(now){
- const dt=Math.min((now-lastDraw)/1000||.016,.05);
- lastDraw=now;
-
+ const dt=Math.min((now-lastDraw)/1000||.016,.05);lastDraw=now;
  if(raceActive){
-  roadOffset+=dt*180;
-
-  playerX=Math.max(
-   -.75,
-   Math.min(.75,playerX+steer*dt*1.8)
-  );
-
-  if(mode==='Impossible'&&!finishStarted){
-   rivalProgress=Math.min(
-    100,
-    rivalProgress+(100/90)*dt
-   );
-
-   if(rivalProgress>=100)
-    finishRace(false);
-  }
+  roadOffset+=dt*180;playerX=Math.max(-.75,Math.min(.75,playerX+steer*dt*1.8));
+  if(mode==='Impossible'&&!finishStarted){rivalProgress=Math.min(100,rivalProgress+(100/90)*dt);if(rivalProgress>=100)finishRace(false);}
  }
-
- drawRace();
- requestAnimationFrame(animate);
+ drawRace();requestAnimationFrame(animate);
 }
-
 document.addEventListener('keydown',e=>{
- if(['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))
-  return;
-
- if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')
-  steer=-1;
-
- if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')
-  steer=1;
-
- if(raceActive&&e.key.toLowerCase()==='f')
-  activateAbility();
+ if(['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))return;
+ if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')steer=-1;
+ if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')steer=1;
+ if(raceActive&&e.key.toLowerCase()==='f')activateAbility();
 });
-
-document.addEventListener('keyup',e=>{
- if(['ArrowLeft','ArrowRight','a','d','A','D'].includes(e.key))
-  steer=0;
-});
-
+document.addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d','A','D'].includes(e.key))steer=0;});
 window.addEventListener('blur',()=>steer=0);
 window.addEventListener('resize',resizeRace);
+$('ownerCode').addEventListener('keydown',e=>{if(e.key==='Enter')ownerLogin();});
+$('adminCode').addEventListener('keydown',e=>{if(e.key==='Enter')adminLogin();});
 
-$('ownerCode').addEventListener('keydown',e=>{
- if(e.key==='Enter')ownerLogin();
-});
-
-$('adminCode').addEventListener('keydown',e=>{
- if(e.key==='Enter')adminLogin();
-});
-
-resizeRace();
-render();
-requestAnimationFrame(animate);
+/* DECEMBER 1 BIRTHDAY SURPRISE */
+function closeBirthday(){$('birthdayOverlay').classList.add('hidden');}
+function checkBirthday(){
+ const now=new Date();
+ if(now.getMonth()===11&&now.getDate()===1){
+  $('birthdayOverlay').classList.remove('hidden');
+ }
+}
+resizeRace();render();checkBirthday();requestAnimationFrame(animate);
 </script>
 </body>
 </html>
